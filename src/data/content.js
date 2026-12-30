@@ -67,7 +67,7 @@ export const PROJECTS = [
   },
   {
     slug: 'pixel-lord',
-    group: 'personal',
+    group: 'ct-realty-trust',
     title: 'Pixel Lord',
     previewLabel: 'PIXEL-LORD.COM',
     previewImage: '/previews/pixel-lord.jpg',

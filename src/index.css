@@ -265,7 +265,7 @@ button.contact-bar-toggle:focus-visible .contact-bar-toggle-icon {
 }
 
 /* Muted like the logos; full color on hover, with no movement */
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .project-card--wide {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

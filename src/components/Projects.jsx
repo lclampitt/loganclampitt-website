@@ -211,12 +211,21 @@ export default function Projects() {
                     {group.empty}
                   </motion.p>
                 ) : (
-                  <div className={`grid grid-cols-1 gap-3${items.length > 1 ? ' sm:grid-cols-2' : ''}`}>
-                    {items.map((project, index) => (
-                      <motion.div key={project.slug} {...fadeUp(0.08 + groupIndex * 0.05 + index * 0.06)}>
-                        <ProjectCard project={project} wide={items.length === 1} />
-                      </motion.div>
-                    ))}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {items.map((project, index) => {
+                      // An odd last card would sit alone beside a gap, so it takes the whole row.
+                      const fillsRow = items.length % 2 === 1 && index === items.length - 1
+
+                      return (
+                        <motion.div
+                          key={project.slug}
+                          className={fillsRow ? 'sm:col-span-2' : undefined}
+                          {...fadeUp(0.08 + groupIndex * 0.05 + index * 0.06)}
+                        >
+                          <ProjectCard project={project} wide={fillsRow} />
+                        </motion.div>
+                      )
+                    })}
                   </div>
                 )}
               </div>
