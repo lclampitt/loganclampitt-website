@@ -1502,3 +1502,45 @@ button.contact-bar-toggle:focus-visible .contact-bar-toggle-icon {
     animation: none;
   }
 }
+
+/* project groups: who each piece of work was built for */
+.project-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.project-group-name {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.project-group-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-dim);
+}
+
+.project-group-empty {
+  margin: 0;
+  padding: 18px 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-dim);
+}
+
+@media (max-width: 640px) {
+  .project-group-head {
+    flex-direction: column;
+    gap: 3px;
+  }
+}

@@ -6,16 +6,38 @@ export const LINKS = {
   resume: '/Logan-Clampitt-Resume.pdf',
   email: 'lclampitt44@outlook.com',
   ctRealty: 'https://www.whiteoakswilton.com/',
+  stationAndGreen: 'https://www.stationandgreen.com/',
+  pixelLord: 'https://www.pixel-lord.com/',
+  frontDeskFirst: 'https://frontdeskfirst.com/',
 }
 
 export const FORMSPREE_ID = 'mdapkror'
 
+// Projects are grouped by who they were built for. A group with nothing in it
+// still shows, so the shape of the work is visible.
+export const PROJECT_GROUPS = [
+  {
+    id: 'ct-realty-trust',
+    label: 'CT Realty Trust',
+    note: 'Multifamily and build to rent',
+    empty: null,
+  },
+  {
+    id: 'personal',
+    label: 'Personal',
+    note: 'My own products',
+    empty: 'Nothing here yet.',
+  },
+]
+
 export const PROJECTS = [
   {
     slug: 'ct-realty-trust',
+    group: 'ct-realty-trust',
     title: 'White Oaks at Wilton',
     previewLabel: 'WHITEOAKSWILTON.COM',
     previewImage: '/previews/whiteoakswilton.jpg',
+    previewFull: '/previews/wo-full.jpg',
     status: [],
     statusTone: 'accent',
     previewKind: 'ocean',
@@ -24,6 +46,57 @@ export const PROJECTS = [
     layout: 'featured',
     liveUrl: LINKS.ctRealty,
     caseStudy: true,
+    repoUrl: null,
+  },
+  {
+    slug: 'station-and-green',
+    group: 'ct-realty-trust',
+    title: 'Station & Green',
+    previewLabel: 'STATIONANDGREEN.COM',
+    previewImage: '/previews/stationandgreen.jpg',
+    previewFull: '/previews/sg-full.jpg',
+    status: [],
+    statusTone: 'accent',
+    previewKind: 'ocean',
+    desc: 'Leasing site for 151 apartments across three downtown Milford addresses, with live availability and online applications.',
+    stack: ['Next.js', 'Rent Manager', 'Vercel'],
+    layout: 'default',
+    liveUrl: LINKS.stationAndGreen,
+    caseStudy: false,
+    repoUrl: null,
+  },
+  {
+    slug: 'pixel-lord',
+    group: 'personal',
+    title: 'Pixel Lord',
+    previewLabel: 'PIXEL-LORD.COM',
+    previewImage: '/previews/pixel-lord.jpg',
+    previewFull: '/previews/pl-full.jpg',
+    status: [],
+    statusTone: 'accent',
+    previewKind: 'ocean',
+    desc: 'A leasing platform for apartment properties. Two renter sites run from one console, and owners can connect Claude or ChatGPT to it through MCP.',
+    stack: ['Next.js', 'FastAPI', 'Supabase', 'MCP'],
+    layout: 'default',
+    liveUrl: LINKS.pixelLord,
+    caseStudy: false,
+    repoUrl: null,
+  },
+  {
+    slug: 'front-desk-first',
+    group: 'personal',
+    title: 'FrontDeskFirst',
+    previewLabel: 'FRONTDESKFIRST.COM',
+    previewImage: '/previews/frontdeskfirst.jpg',
+    previewFull: '/previews/fdf-full.jpg',
+    status: [],
+    statusTone: 'accent',
+    previewKind: 'ocean',
+    desc: 'A front desk for local service businesses. Built to answer calls, book jobs, and keep every call, booking and client in one console.',
+    stack: ['Next.js', 'FastAPI', 'Supabase', 'Twilio'],
+    layout: 'default',
+    liveUrl: LINKS.frontDeskFirst,
+    caseStudy: false,
     repoUrl: null,
   },
 ]
