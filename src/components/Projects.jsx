@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { PROJECTS, SIM_RACING_STATS } from '../data/content'
+import { PROJECTS, PROJECT_GROUPS, SIM_RACING_STATS } from '../data/content'
 import { fadeUp } from '../lib/motion'
 
 function cardTarget(project) {
@@ -193,13 +193,44 @@ export default function Projects() {
             Projects
           </motion.h2>
 
-          <div className={`grid grid-cols-1 gap-3${PROJECTS.length > 1 ? ' sm:grid-cols-2' : ''}`}>
-            {PROJECTS.map((project, index) => (
-              <motion.div key={project.slug} {...fadeUp(0.05 + index * 0.06)}>
-                <ProjectCard project={project} wide={PROJECTS.length === 1} />
-              </motion.div>
-            ))}
-          </div>
+          {PROJECT_GROUPS.map((group, groupIndex) => {
+            const items = PROJECTS.filter((project) => project.group === group.id)
+
+            return (
+              <div key={group.id} className={groupIndex > 0 ? 'mt-10 md:mt-12' : ''}>
+                <motion.div
+                  {...fadeUp(0.04 + groupIndex * 0.05)}
+                  className="project-group-head"
+                >
+                  <h3 className="project-group-name">{group.label}</h3>
+                  {group.note && <p className="project-group-note">{group.note}</p>}
+                </motion.div>
+
+                {items.length === 0 ? (
+                  <motion.p {...fadeUp(0.08 + groupIndex * 0.05)} className="project-group-empty">
+                    {group.empty}
+                  </motion.p>
+                ) : (
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {items.map((project, index) => {
+                      // An odd last card would sit alone beside a gap, so it takes the whole row.
+                      const fillsRow = items.length % 2 === 1 && index === items.length - 1
+
+                      return (
+                        <motion.div
+                          key={project.slug}
+                          className={fillsRow ? 'sm:col-span-2' : undefined}
+                          {...fadeUp(0.08 + groupIndex * 0.05 + index * 0.06)}
+                        >
+                          <ProjectCard project={project} wide={fillsRow} />
+                        </motion.div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>
