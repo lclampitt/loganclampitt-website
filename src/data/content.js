@@ -9,6 +9,7 @@ export const LINKS = {
   stationAndGreen: 'https://www.stationandgreen.com/',
   pixelLord: 'https://www.pixel-lord.com/',
   frontDeskFirst: 'https://frontdeskfirst.com/',
+  camaroZl1: 'https://camaro-zl1.vercel.app/',
 }
 
 export const FORMSPREE_ID = 'mdapkror'
@@ -96,6 +97,22 @@ export const PROJECTS = [
     stack: ['Next.js', 'FastAPI', 'Supabase', 'Twilio'],
     layout: 'default',
     liveUrl: LINKS.frontDeskFirst,
+    caseStudy: false,
+    repoUrl: null,
+  },
+  {
+    slug: 'camaro-zl1',
+    group: 'personal',
+    title: 'Camaro ZL1 1LE',
+    previewLabel: 'CAMARO-ZL1.VERCEL.APP',
+    previewImage: '/previews/camaro-zl1.jpg',
+    status: [],
+    statusTone: 'accent',
+    previewKind: 'ocean',
+    desc: 'A design study for a 2020 Camaro ZL1 1LE. Scrolling plays one continuous camera move around the car, and each part labels itself as it comes into frame.',
+    stack: ['JavaScript', 'Canvas', 'Vercel'],
+    layout: 'default',
+    liveUrl: LINKS.camaroZl1,
     caseStudy: false,
     repoUrl: null,
   },
